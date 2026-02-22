@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>James Rhodes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <!-- Set theme before paint to avoid flash -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = stored || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:       #F5F0EB;
+      --text:     #2D2D2D;
+      --muted:    #9A9089;
+      --rule:     #DDD6CE;
+      --hover:    #5C5047;
+    }
+
+    /* OS dark — only when JS hasn't set data-theme yet */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg:     #1A1816;
+        --text:   #E8E2DA;
+        --muted:  #7A7068;
+        --rule:   #332E29;
+        --hover:  #C4A882;
+      }
+    }
+
+    /* JS-controlled dark */
+    :root[data-theme="dark"] {
+      --bg:     #1A1816;
+      --text:   #E8E2DA;
+      --muted:  #7A7068;
+      --rule:   #332E29;
+      --hover:  #C4A882;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── Fade-in on load ── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem;
+    }
+
+    .card {
+      max-width: 540px;
+      width: 100%;
+      animation: rise 0.7s ease both;
+    }
+
+    /* Top mark — a quiet horizontal line */
+    .mark {
+      width: 28px;
+      height: 1.5px;
+      background: var(--rule);
+      margin-bottom: 2.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 2.75rem;
+    }
+
+    /* Thin divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 2.75rem;
+    }
+
+    .bio {
+      font-size: 0.975rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 3rem;
+    }
+
+    /* Links row */
+    .links {
+      display: flex;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link:hover {
+      color: var(--hover);
+      border-color: var(--hover);
+    }
+
+    .link svg {
+      flex-shrink: 0;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+
+    .link:hover svg {
+      opacity: 1;
+    }
+
+    /* Projects */
+    .projects {
+      margin-top: 3.5rem;
+      padding-top: 2.75rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+      display: block;
+      margin-bottom: 1.75rem;
+    }
+
+    .project {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .project-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .project-name {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .project-name:hover {
+      color: var(--hover);
+      border-color: var(--hover);
+    }
+
+    .project-arrow {
+      font-size: 0.75rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .project-lang::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      margin-right: 0.35rem;
+      vertical-align: middle;
+      opacity: 0.6;
+    }
+
+    /* Feed */
+    .feed {
+      margin-top: 3.5rem;
+      padding-top: 2.75rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .feed-post {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .feed-post:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .feed-post-text {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .feed-post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .feed-post-link {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .feed-post-link:hover {
+      color: var(--hover);
+      border-color: var(--hover);
+    }
+
+    .feed-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      padding: 0.5rem 0;
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    /* Theme toggle button */
+    .theme-btn {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.75rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.6;
+      transition: color 0.2s, opacity 0.2s;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--rule);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="theme-btn" class="theme-btn" aria-label="Toggle dark mode"></button>
+
+  <main>
+    <div class="card">
+
+      <div class="mark"></div>
+
+      <img class="avatar" src="avatar.png" alt="James Rhodes">
+
+      <h1>James Rhodes</h1>
+      <p class="tagline">AI &amp; Strategy &nbsp;&middot;&nbsp; UK &nbsp;/&nbsp; US</p>
+
+      <hr class="divider">
+
+      <p class="bio">
+        Enjoy spending time at the intersection of AI and strategy, figuring
+        out how technology reshapes industries and building the products that
+        prove it. Mountains, coastlines, and wildlife fill everything else.
+        Used to play bass in a band. Split between the UK and US.
+      </p>
+
+      <div class="links">
+        <a class="link" href="https://github.com/jrhodes006" target="_blank" rel="noopener noreferrer">
+          <!-- GitHub mark (official SVG path) -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303
+              3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+              0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61
+              C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729
+              1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
+              3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
+              0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176
+              0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405
+              1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23
+              3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
+              1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475
+              5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015
+              3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592
+              24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          GitHub
+        </a>
+        <a class="link" href="https://www.linkedin.com/in/rhodes-j/" target="_blank" rel="noopener noreferrer">
+          <!-- LinkedIn mark -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853
+              0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9
+              1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337
+              7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063
+              2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0
+              .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24
+              23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a class="link" href="https://x.com/kimbo_rhodes" target="_blank" rel="noopener noreferrer">
+          <!-- X (Twitter) mark -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401
+              6.231H2.746l7.73-8.835L2.25 2.25h6.978l4.253 5.622zm-1.161
+              17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          X
+        </a>
+        <a class="link" href="mailto:rhodeslabs@gmail.com">
+          <!-- Email icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 7l10 7 10-7"/>
+          </svg>
+          Email
+        </a>
+        <a class="link" href="https://bsky.app/profile/rhodes-j.bsky.social" target="_blank" rel="noopener noreferrer">
+          <!-- Bluesky mark -->
+          <svg width="16" height="14" viewBox="0 0 600 530" fill="currentColor" aria-hidden="true">
+            <path d="M300 150c-50-80-150-120-220-100C10 70-20 160 20 230c20 40 60
+              70 100 90-40 10-70 30-80 60-20 50 20 100 80 110 40 5 80-10
+              110-40 10 30 30 55 50 70 20-15 40-40 50-70 30 30 70 45 110
+              40 60-10 100-60 80-110-10-30-40-50-80-60 40-20 80-50 100-90
+              40-70 10-160-60-180-70-20-170 20-230 100z"/>
+          </svg>
+          Bluesky
+        </a>
+      </div>
+
+      <section class="projects">
+        <span class="section-label">Projects</span>
+        <div id="project-list">
+          <p class="feed-status">Loading&hellip;</p>
+        </div>
+      </section>
+
+      <section class="feed">
+        <span class="section-label">From Bluesky</span>
+        <div id="feed-posts">
+          <p class="feed-status">Loading&hellip;</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>&mdash;</footer>
+
+  <script>
+    async function loadFeed() {
+      const container = document.getElementById('feed-posts');
+      try {
+        const res = await fetch(
+          'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed' +
+          '?actor=rhodes-j.bsky.social&limit=12&filter=posts_no_replies'
+        );
+        if (!res.ok) throw new Error('fetch failed');
+        const data = await res.json();
+
+        const posts = (data.feed || [])
+          .filter(item => !item.reason)  // exclude reposts
+          .slice(0, 6);
+
+        if (!posts.length) {
+          container.innerHTML = '<p class="feed-status">No posts yet.</p>';
+          return;
+        }
+
+        container.innerHTML = posts.map(item => {
+          const post   = item.post;
+          const text   = post.record.text || '';
+          const date   = new Date(post.record.createdAt);
+          const rkey   = post.uri.split('/').pop();
+          const url    = `https://bsky.app/profile/rhodes-j.bsky.social/post/${rkey}`;
+          return `
+            <div class="feed-post">
+              <p class="feed-post-text">${escHtml(text)}</p>
+              <div class="feed-post-meta">
+                <span>${relDate(date)}</span>
+                <a class="feed-post-link" href="${url}" target="_blank" rel="noopener noreferrer">View &rarr;</a>
+              </div>
+            </div>`;
+        }).join('');
+
+      } catch {
+        container.innerHTML = '<p class="feed-status">Could not load posts.</p>';
+      }
+    }
+
+    function escHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function relDate(d) {
+      const diff = Date.now() - d;
+      const m = Math.floor(diff / 60000);
+      if (m < 60)  return m + 'm ago';
+      const h = Math.floor(m / 60);
+      if (h < 24)  return h + 'h ago';
+      const days = Math.floor(h / 24);
+      if (days < 7) return days + 'd ago';
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    loadFeed();
+
+    // ── GitHub projects ──
+    async function loadProjects() {
+      const container = document.getElementById('project-list');
+      try {
+        const res = await fetch('https://api.github.com/users/jrhodes006/repos?sort=updated&per_page=12&type=public');
+        if (!res.ok) throw new Error();
+        const repos = await res.json();
+
+        const filtered = repos
+          .filter(r => !r.fork)
+          .slice(0, 6);
+
+        if (!filtered.length) {
+          container.innerHTML = '<p class="feed-status">No public repos yet.</p>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(r => {
+          const desc = r.description ? `<p class="project-desc">${escHtml(r.description)}</p>` : '';
+          const lang = r.language   ? `<span class="project-lang">${escHtml(r.language)}</span>` : '';
+          const stars = r.stargazers_count > 0 ? `<span>&#9733; ${r.stargazers_count}</span>` : '';
+          const meta = (lang || stars) ? `<div class="project-meta">${lang}${stars}</div>` : '';
+          return `
+            <div class="project">
+              <div class="project-row">
+                <a class="project-name" href="${r.html_url}" target="_blank" rel="noopener noreferrer">${escHtml(r.name)}</a>
+                <span class="project-arrow">&#8599;</span>
+              </div>
+              ${desc}${meta}
+            </div>`;
+        }).join('');
+
+      } catch {
+        container.innerHTML = '<p class="feed-status">Could not load projects.</p>';
+      }
+    }
+
+    loadProjects();
+
+    // ── Theme toggle ──
+    const MOON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    const SUN  = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+
+    function syncBtn(isDark) {
+      const btn = document.getElementById('theme-btn');
+      btn.innerHTML = isDark ? SUN : MOON;
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    document.getElementById('theme-btn').addEventListener('click', function () {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next   = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncBtn(next === 'dark');
+    });
+
+    syncBtn(document.documentElement.getAttribute('data-theme') === 'dark');
+  </script>
+
+</body>
+</html>
